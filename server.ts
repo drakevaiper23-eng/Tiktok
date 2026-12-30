@@ -150,6 +150,25 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
 
+  const ALLOWED_CAPACITOR_ORIGINS = new Set([
+    'https://localhost',
+    'capacitor://localhost',
+    'http://localhost',
+  ]);
+
+  app.use('/api', (req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && ALLOWED_CAPACITOR_ORIGINS.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+    }
+    if (req.method === 'OPTIONS') {
+      return res.status(204).end();
+    }
+    next();
+  });
+
   app.get('/api/tiktok-user', async (req, res) => {
     const raw = typeof req.query.username === 'string' ? req.query.username : '';
     const cleaned = raw.trim().replace(/^@+/, '');

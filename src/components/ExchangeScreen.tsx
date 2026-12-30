@@ -61,6 +61,8 @@ export const ExchangeScreen: React.FC<ExchangeScreenProps> = ({
   const availableCoins = usdToCoins(balanceUsd);
   const cleanHandle = username.trim().replace(/^@+/, '');
 
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
   const lookupUser = useCallback(
     async (handle: string, signal: AbortSignal) => {
       setStatus('loading');
@@ -69,16 +71,24 @@ export const ExchangeScreen: React.FC<ExchangeScreenProps> = ({
 
       try {
         const res = await fetch(
-          `/api/tiktok-user?username=${encodeURIComponent(handle)}`,
+          `${apiBase}/api/tiktok-user?username=${encodeURIComponent(handle)}`,
           { signal }
         );
         const data = await res.json();
         if (signal.aborted) return;
 
         if (res.ok && data.found && data.user) {
-          setProfile(data.user);
+          const resolvedAvatar =
+            data.user.avatarUrl && data.user.avatarUrl.startsWith('/') && apiBase
+              ? `${apiBase}${data.user.avatarUrl}`
+              : data.user.avatarUrl;
+          const resolvedUser: TikTokUser = {
+            ...data.user,
+            avatarUrl: resolvedAvatar,
+          };
+          setProfile(resolvedUser);
           setStatus('found');
-          onVerifiedUserChange(data.user);
+          onVerifiedUserChange(resolvedUser);
           return;
         }
 
