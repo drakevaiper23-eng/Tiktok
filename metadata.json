@@ -1,0 +1,6 @@
+{
+  "name": "Fox Coins",
+  "description": "Fox Coins - The Ultimate Web3 Tap-to-Earn & Crypto Mining Empire with AI Fox Assistant, Mini Games, Staking, and Upgrades",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

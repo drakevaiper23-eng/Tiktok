@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E202C"/>
+      <stop offset="100%" stop-color="#0E1016"/>
+    </linearGradient>
+    <linearGradient id="coinOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD84D"/>
+      <stop offset="55%" stop-color="#F5A623"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="coinInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE875"/>
+      <stop offset="100%" stop-color="#F5B318"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <!-- Subtle TikTok dual accent arcs -->
+  <circle cx="248" cy="256" r="168" fill="none" stroke="#25F4EE" stroke-width="10" stroke-opacity="0.72" stroke-dasharray="180 880" stroke-linecap="round"/>
+  <circle cx="264" cy="256" r="168" fill="none" stroke="#FE2C55" stroke-width="10" stroke-opacity="0.82" stroke-dasharray="180 880" stroke-dashoffset="-520" stroke-linecap="round"/>
+
+  <!-- Gold Coin -->
+  <circle cx="256" cy="256" r="144" fill="url(#coinOuter)"/>
+  <circle cx="256" cy="256" r="118" fill="url(#coinInner)" stroke="#CC7A00" stroke-width="5"/>
+
+  <!-- Crisp Music Note Shadow -->
+  <path d="M292 164V286C292 318 266 344 234 344C202 344 176 318 176 286C176 254 202 228 234 228C241 228 248 229.5 254 232V268C248 264.5 241.5 262.5 234 262.5C221 262.5 210.5 273 210.5 286C210.5 299 221 309.5 234 309.5C247 309.5 257.5 299 257.5 286V164H292Z" fill="#A95C00"/>
+  <path d="M292 164C296 194 319 217 349 221V256C326 254 306 245 292 231V164Z" fill="#A95C00"/>
+
+  <!-- Crisp Music Note Foreground -->
+  <path d="M286 158V280C286 312 260 338 228 338C196 338 170 312 170 280C170 248 196 222 228 222C235 222 242 223.5 248 226V262C242 258.5 235.5 256.5 228 256.5C215 256.5 204.5 267 204.5 280C204.5 293 215 303.5 228 303.5C241 303.5 251.5 293 251.5 280V158H286Z" fill="#FFFFFF"/>
+  <path d="M286 158C290 188 313 211 343 215V250C320 248 300 239 286 225V158Z" fill="#FFFFFF"/>
+</svg>

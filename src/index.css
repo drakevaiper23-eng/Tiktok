@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --accent-pink: #fe2c55;
+  --accent-green: #24c65f;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  color: #161823;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f2f2f3;
+  overscroll-behavior-y: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: #ffffff;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes dotCyanMove {
+  0%, 100% {
+    z-index: 2;
+    transform: translate(-7px) scale(1);
+  }
+  25% {
+    z-index: 2;
+    transform: translate(0) scale(1.12);
+  }
+  50% {
+    z-index: 1;
+    transform: translate(7px) scale(1);
+  }
+  75% {
+    z-index: 1;
+    transform: translate(0) scale(0.84);
+  }
+}
+
+@keyframes dotPinkMove {
+  0%, 100% {
+    z-index: 1;
+    transform: translate(7px) scale(1);
+  }
+  25% {
+    z-index: 1;
+    transform: translate(0) scale(0.84);
+  }
+  50% {
+    z-index: 2;
+    transform: translate(-7px) scale(1);
+  }
+  75% {
+    z-index: 2;
+    transform: translate(0) scale(1.12);
+  }
+}
+
+.tt-dot-cyan {
+  animation: 0.78s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite dotCyanMove;
+}
+
+.tt-dot-pink {
+  animation: 0.78s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite dotPinkMove;
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards sheetSlideUp;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: 0.18s ease-out forwards fadeIn;
+}
+
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-check-pop {
+  animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards checkPop;
+}
+
+@keyframes caretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: 1s infinite caretBlink;
+}
